@@ -20,10 +20,10 @@ include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_tso5
 workflow TSO500_V2_POST_PROCESSING {
 
     take:
-    ch_samplesheet // channel: samplesheet read in from --input
-    illumina_output_root_dir
-    inpred_nomenclature
-    tso500_file_paths
+    ch_samplesheet           // channel: samplesheet read in from --input
+    illumina_output_root_dir // string: path to the root directory of the Illumina output
+    inpred_nomenclature      // string: path to the nomenclature.yaml file
+    tso500_file_paths        // string: path to the tso500_file_paths.yaml file
     main:
 
     ch_versions = Channel.empty()
