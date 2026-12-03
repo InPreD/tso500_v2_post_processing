@@ -1,4 +1,4 @@
-process ADD_VARIANT_SUMMARY {
+process TSOPPY_ADD_VARIANT_SUMMARY {
     tag "${meta1.id}"
     label 'process_low'
 
@@ -10,8 +10,8 @@ process ADD_VARIANT_SUMMARY {
     tuple val(meta3), path(tso500_file_paths)
 
     output:
-    tuple val(meta1), path("*.variant_summary.tsv"), emit: master_metrics_table_tsv
-    tuple val("${task.process}"), val('tsoppy'), eval("tsoppy version | awk '{print \$3;}'"), topic: versions, emit: versions_tsoppy
+    tuple val(meta1), path("*.variant_summary.tsv"), emit: variant_summary_tsv
+    tuple val("${task.process}"), val('tsoppy'), eval("tsoppy version | sed 's/tsoppy version //'"), topic: versions, emit: versions_tsoppy
 
     when:
     task.ext.when == null || task.ext.when

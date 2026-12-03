@@ -3,10 +3,11 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { ADD_VARIANT_SUMMARY    } from '../modules/local/tsoppy/add_variant_summary/main'
-include { METRIC_PLOTS           } from '../modules/local/tsoppy/metric_plots/main'
-include { paramsSummaryMap       } from 'plugin/nf-schema'
-include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+
+include { TSOPPY_ADD_VARIANT_SUMMARY } from '../modules/local/tsoppy/add_variant_summary/main'
+include { TSOPPY_METRIC_PLOTS        } from '../modules/local/tsoppy/metric_plots/main'
+include { paramsSummaryMap           } from 'plugin/nf-schema'
+include { softwareVersionsToYAML     } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -43,7 +44,7 @@ workflow TSO500_V2_POST_PROCESSING {
     // MODULE: Run tsoppy/add_variant_summary
     //
     ch_illumina_output_dir = Channel.fromPath(illumina_output_dir).map{ it -> [ [ id: it.simpleName ], it ] }
-    ADD_VARIANT_SUMMARY (
+    TSOPPY_ADD_VARIANT_SUMMARY (
         ch_illumina_output_dir,
         ch_inpred_nomenclature,
         ch_tso500_file_paths
