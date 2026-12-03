@@ -42,9 +42,21 @@ workflow TSO500_V2_POST_PROCESSING {
     //
     // MODULE: Run tsoppy/metric_plots
     //
-    ch_illumina_output_root_dir = channel.fromPath(illumina_output_root_dir).map{ it -> [ [ id: it.simpleName ], it ] }
-    ch_inpred_nomenclature = channel.fromPath(inpred_nomenclature).map{ it -> [ [ id: it.simpleName ], it ] }
-    ch_tso500_file_paths = channel.fromPath(tso500_file_paths).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_illumina_output_root_dir = channel.fromPath(illumina_output_root_dir)
+        // add meta object with the illumina output root directory name
+        .map{ it ->
+            [ [ id: it.simpleName ], it ]
+        }
+    ch_inpred_nomenclature = channel.fromPath(inpred_nomenclature)
+        // add meta object with the nomenclature file name
+        .map{ it ->
+            [ [ id: it.simpleName ], it ]
+        }
+    ch_tso500_file_paths = channel.fromPath(tso500_file_paths)
+        // add meta object with the tso500 file paths file name
+        .map{ it ->
+            [ [ id: it.simpleName ], it ]
+        }
     TSOPPY_METRICPLOTS (
         ch_illumina_output_root_dir,
         ch_inpred_nomenclature,
@@ -54,7 +66,11 @@ workflow TSO500_V2_POST_PROCESSING {
     //
     // MODULE: Run tsoppy/add_variant_summary
     //
-    ch_illumina_output_dir = Channel.fromPath(illumina_output_dir).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_illumina_output_dir = Channel.fromPath(illumina_output_dir)
+        // add meta object with the illumina output directory name
+        .map{ it ->
+            [ [ id: it.simpleName ], it ]
+        }
     TSOPPY_ADDVARIANTSUMMARY (
         ch_illumina_output_dir,
         ch_inpred_nomenclature,
@@ -84,7 +100,11 @@ workflow TSO500_V2_POST_PROCESSING {
     //
     // MODULE: Run gatk4/denoisereadcounts
     //
-    ch_tso500_panel_of_normals_hdf5 = channel.fromPath(tso500_panel_of_normals_hdf5).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_tso500_panel_of_normals_hdf5 = channel.fromPath(tso500_panel_of_normals_hdf5)
+        // add meta object with the panel of normals hdf5 file name
+        .map{ it ->
+            [ [ id: it.simpleName ], it ]
+        }
     GATK4_DENOISEREADCOUNTS(GATK4_COLLECTREADCOUNTS.out.hdf5, ch_tso500_panel_of_normals_hdf5)
 
     //
