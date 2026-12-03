@@ -20,6 +20,7 @@
                 "illumina_output_root_dir": {
                     "type": "string",
                     "format": "directory-path",
+                    "exists": true,
                     "description": "The illumina output root directory where the results from dragen/localapp can be found. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
                 },
@@ -57,13 +58,14 @@
                 "tsoppy_metric_plots_last_runs": {
                     "type": "integer",
                     "default": 10,
-                    "minimum": 0,
+                    "minimum": 1,
                     "description": "Number of last runs to include in metric plots.",
                     "help_text": "Defines the number of last runs to include in the metric plots.",
                     "fa_icon": "fas fa-input-numeric"
                 },
                 "tsoppy_metric_plots_workflow": {
                     "type": "string",
+                    "default" : "dragen"
                     "pattern": "^(dragen|localapp)$",
                     "description": "Name of the workflow for which to generate metric plots.",
                     "fa_icon": "fas fa-diagram-next"
