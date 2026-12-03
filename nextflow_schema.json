@@ -10,7 +10,7 @@
             "type": "object",
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
-            "required": ["illumina_output_glob_pattern", "illumina_output_root_dir", "inpred_nomenclature", "input", "tso500_file_paths", "outdir"],
+            "required": ["illumina_output_glob_pattern", "illumina_output_root_dir", "inpred_nomenclature", "input", "tso500_file_paths", "illumina_output_dir", "outdir"],
             "properties": {
                 "illumina_output_dir": {
                     "type": "string",
