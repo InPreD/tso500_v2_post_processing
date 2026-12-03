@@ -3,11 +3,14 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-
+include { FASTQC                 } from '../modules/nf-core/fastqc/main'
 include { TSOPPY_ADD_VARIANT_SUMMARY } from '../modules/local/tsoppy/add_variant_summary/main'
-include { TSOPPY_METRIC_PLOTS        } from '../modules/local/tsoppy/metric_plots/main'
-include { paramsSummaryMap           } from 'plugin/nf-schema'
-include { softwareVersionsToYAML     } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { TSOPPY_METRIC_PLOTS    } from '../modules/local/tsoppy/metric_plots/main'
+include { MULTIQC                } from '../modules/nf-core/multiqc/main'
+include { paramsSummaryMap       } from 'plugin/nf-schema'
+include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_tso500_v2_post_processing_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -23,10 +26,10 @@ workflow TSO500_V2_POST_PROCESSING {
     illumina_output_root_dir // string: path to the root directory of the Illumina output
     inpred_nomenclature      // string: path to the nomenclature.yaml file
     tso500_file_paths        // string: path to the tso500_file_paths.yaml file
-    outdir                   // string: path to output directory
     main:
 
     ch_versions = Channel.empty()
+    ch_multiqc_files = Channel.empty()
 
     //
     // MODULE: Run tsoppy/metric_plots
@@ -51,42 +54,56 @@ workflow TSO500_V2_POST_PROCESSING {
     )
 
     //
+    // MODULE: Run FastQC
+    //
+    FASTQC (
+        ch_samplesheet
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(FASTQC.out.zip.collect{it[1]})
+    ch_versions = ch_versions.mix(FASTQC.out.versions.first())
+
+    //
     // Collate and save software versions
     //
-    def topic_versions = channel.topic("versions")
-        // remove consecutively repeated items
-        .distinct()
-        // divide items into two channels whether they are a Path or not
-        .branch { entry ->
-            versions_file: entry instanceof Path
-            versions_tuple: true
-        }
-
-    def topic_versions_string = topic_versions.versions_tuple
-        // map process to tool and version
-        .map { process, tool, version ->
-            [ process[process.lastIndexOf(':')+1..-1], "  ${tool}: ${version}" ]
-        }
-        // combine tool and version string according to process
-        .groupTuple(by:0)
-        // remove duplicates and sort tool and version strings, then format process: tool: version as YAML
-        .map { process, tool_versions ->
-            tool_versions.unique().sort()
-            "${process}:\n${tool_versions.join('\n')}"
-        }
-
-    def ch_collated_versions = softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
-        // concatenate topic version strings
-        .mix(topic_versions_string)
-        // write versions to a single file
+    softwareVersionsToYAML(ch_versions)
         .collectFile(
-            storeDir: "${outdir}/pipeline_info",
-            name:  'tso500_v2_reference_preparation_software_'  + 'versions.yml',
+            storeDir: "${params.outdir}/pipeline_info",
+            name:  'tso500_v2_post_processing_software_'  + 'mqc_'  + 'versions.yml',
             sort: true,
             newLine: true
-        )
+        ).set { ch_collated_versions }
 
-    emit:
+
+    //
+    // MODULE: MultiQC
+    //
+    ch_multiqc_config        = Channel.fromPath(
+        "$projectDir/assets/multiqc_config.yml", checkIfExists: true)
+    ch_multiqc_custom_config = params.multiqc_config ?
+        Channel.fromPath(params.multiqc_config, checkIfExists: true) :
+        Channel.empty()
+    ch_multiqc_logo          = params.multiqc_logo ?
+        Channel.fromPath(params.multiqc_logo, checkIfExists: true) :
+        Channel.empty()
+
+    summary_params      = paramsSummaryMap(
+        workflow, parameters_schema: "nextflow_schema.json")
+    ch_workflow_summary = Channel.value(paramsSummaryMultiqc(summary_params))
+    ch_multiqc_files = ch_multiqc_files.mix(
+        ch_workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
+
+    ch_multiqc_files = ch_multiqc_files.mix(ch_collated_versions)
+
+    MULTIQC (
+        ch_multiqc_files.collect(),
+        ch_multiqc_config.toList(),
+        ch_multiqc_custom_config.toList(),
+        ch_multiqc_logo.toList(),
+        [],
+        []
+    )
+
+    emit:multiqc_report = MULTIQC.out.report.toList() // channel: /path/to/multiqc_report.html
     versions       = ch_versions                 // channel: [ path(versions.yml) ]
 
 }
