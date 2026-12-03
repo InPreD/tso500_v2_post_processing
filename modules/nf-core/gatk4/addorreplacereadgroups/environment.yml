@@ -4,4 +4,5 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconda::multiqc=1.29
+  # renovate: datasource=conda depName=bioconda/gatk4-lite
+  - bioconda::gatk4-lite=4.7.0.0
