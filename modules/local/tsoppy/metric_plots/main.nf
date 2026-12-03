@@ -1,4 +1,4 @@
-process TSOPPY_METRIC_PLOTS {
+process TSOPPY_METRICPLOTS {
     tag "${meta1.id}"
     label 'process_low'
 
