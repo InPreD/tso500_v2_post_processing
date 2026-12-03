@@ -8,6 +8,7 @@ include { GATK4_ADDORREPLACEREADGROUPS } from '../modules/nf-core/gatk4/addorrep
 include { GATK4_COLLECTALLELICCOUNTS   } from '../modules/local/gatk4/collectalleliccounts/main'
 include { GATK4_COLLECTREADCOUNTS      } from '../modules/nf-core/gatk4/collectreadcounts'
 include { GATK4_DENOISEREADCOUNTS      } from '../modules/nf-core/gatk4/denoisereadcounts'
+include { GATK4_MODELSEGMENTS          } from '../modules/nf-core/gatk4/modelsegments'
 include { TSOPPY_ADDVARIANTSUMMARY     } from '../modules/local/tsoppy/add_variant_summary/main'
 include { TSOPPY_METRICPLOTS           } from '../modules/local/tsoppy/metric_plots/main'
 include { paramsSummaryMap             } from 'plugin/nf-schema'
@@ -118,6 +119,14 @@ workflow TSO500_V2_POST_PROCESSING {
             [ [ id: fai.simpleName ], fai ]
         }
     GATK4_COLLECTALLELICCOUNTS(ch_gatk4_collectalleliccounts_input, ch_reference, ch_reference_fai, ch_reference_dict)
+
+    //
+    // MODULE: Run gatk4/modelsegments
+    //
+    def ch_gatk4_modelsegments_input = GATK4_DENOISEREADCOUNTS.out.denoised
+        // join gatk4 collectalleliccounts output tsv according to meta object
+        .join(GATK4_COLLECTALLELICCOUNTS.out.tsv)
+    GATK4_MODELSEGMENTS(ch_gatk4_modelsegments_input)
 
     //
     // Collate and save software versions
