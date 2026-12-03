@@ -4,10 +4,11 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { TSOPPY_ADDVARIANTSUMMARY } from '../modules/local/tsoppy/add_variant_summary/main'
-include { TSOPPY_METRICPLOTS       } from '../modules/local/tsoppy/metric_plots/main'
-include { paramsSummaryMap         } from 'plugin/nf-schema'
-include { softwareVersionsToYAML   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { GATK4_ADDORREPLACEREADGROUPS } from '../modules/nf-core/gatk4/addorreplacereadgroups'
+include { TSOPPY_ADDVARIANTSUMMARY     } from '../modules/local/tsoppy/add_variant_summary/main'
+include { TSOPPY_METRICPLOTS           } from '../modules/local/tsoppy/metric_plots/main'
+include { paramsSummaryMap             } from 'plugin/nf-schema'
+include { softwareVersionsToYAML       } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,6 +50,11 @@ workflow TSO500_V2_POST_PROCESSING {
         ch_inpred_nomenclature,
         ch_tso500_file_paths
     )
+
+    //
+    // MODULE: Run gatk4/addorreplacereadgroups
+    //
+    GATK4_ADDORREPLACEREADGROUPS(ch_samplesheet, channel.value([ [], [] ]), channel.value([ [], [] ]))
 
     //
     // Collate and save software versions
