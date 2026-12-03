@@ -5,6 +5,7 @@
 */
 
 include { GATK4_ADDORREPLACEREADGROUPS } from '../modules/nf-core/gatk4/addorreplacereadgroups'
+include { GATK4_COLLECTALLELICCOUNTS   } from '../modules/local/gatk4/collectalleliccounts/main'
 include { GATK4_COLLECTREADCOUNTS      } from '../modules/nf-core/gatk4/collectreadcounts'
 include { GATK4_DENOISEREADCOUNTS      } from '../modules/nf-core/gatk4/denoisereadcounts'
 include { TSOPPY_ADDVARIANTSUMMARY     } from '../modules/local/tsoppy/add_variant_summary/main'
@@ -21,24 +22,28 @@ include { softwareVersionsToYAML       } from '../subworkflows/nf-core/utils_nfc
 workflow TSO500_V2_POST_PROCESSING {
 
     take:
-    ch_samplesheet           // channel: samplesheet read in from --input
-    illumina_output_dir      // string: path to the directory of the Illumina output
-    illumina_output_root_dir // string: path to the root directory of the Illumina output
-    inpred_nomenclature      // string: path to the nomenclature.yaml file
-    tso500_file_paths        // string: path to the tso500_file_paths.yaml file
-    tso500_interval_list     // string: path to the tso500 interval list bed file
-    tso500_panel_of_normals  // string: path to the tso500 panel of normals hdf5 file
-    outdir                   // string: path to output directory
+    ch_samplesheet               // channel: samplesheet read in from --input
+    illumina_output_dir          // string: path to the directory of the Illumina output
+    illumina_output_root_dir     // string: path to the root directory of the Illumina output
+    inpred_nomenclature          // string: path to the nomenclature.yaml file
+    reference                    // string: path to reference file
+    reference_dict               // string: path to reference file dict
+    reference_fai                // string: path to reference file fai
+    tso500_file_paths            // string: path to the tso500_file_paths.yaml file
+    tso500_interval_list         // string: path to the tso500 interval list bed file
+    tso500_panel_of_normals_bed  // string: path to the tso500 panel of normals bed file
+    tso500_panel_of_normals_hdf5 // string: path to the tso500 panel of normals hdf5 file
+    outdir                       // string: path to output directory
     main:
 
-    ch_versions = Channel.empty()
+    ch_versions = channel.empty()
 
     //
     // MODULE: Run tsoppy/metric_plots
     //
-    ch_illumina_output_root_dir = Channel.fromPath(illumina_output_root_dir).map{ it -> [ [ id: it.simpleName ], it ] }
-    ch_inpred_nomenclature = Channel.fromPath(inpred_nomenclature).map{ it -> [ [ id: it.simpleName ], it ] }
-    ch_tso500_file_paths = Channel.fromPath(tso500_file_paths).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_illumina_output_root_dir = channel.fromPath(illumina_output_root_dir).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_inpred_nomenclature = channel.fromPath(inpred_nomenclature).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_tso500_file_paths = channel.fromPath(tso500_file_paths).map{ it -> [ [ id: it.simpleName ], it ] }
     TSOPPY_METRICPLOTS (
         ch_illumina_output_root_dir,
         ch_inpred_nomenclature,
@@ -69,7 +74,7 @@ workflow TSO500_V2_POST_PROCESSING {
         // add gatk4 preprocessintervals output interval list
         .combine(
             // create channel from tso500 interval list bed file
-            Channel.fromPath(tso500_interval_list)
+            channel.fromPath(tso500_interval_list)
                 // ensure it is a single item channel
                 .first()
         )
@@ -78,8 +83,41 @@ workflow TSO500_V2_POST_PROCESSING {
     //
     // MODULE: Run gatk4/denoisereadcounts
     //
-    ch_tso500_panel_of_normals = channel.fromPath(tso500_panel_of_normals).map{ it -> [ [ id: it.simpleName ], it ] }
-    GATK4_DENOISEREADCOUNTS(GATK4_COLLECTREADCOUNTS.out.hdf5, ch_tso500_panel_of_normals)
+    ch_tso500_panel_of_normals_hdf5 = channel.fromPath(tso500_panel_of_normals_hdf5).map{ it -> [ [ id: it.simpleName ], it ] }
+    GATK4_DENOISEREADCOUNTS(GATK4_COLLECTREADCOUNTS.out.hdf5, ch_tso500_panel_of_normals_hdf5)
+
+    //
+    // MODULE: Run gatk4/collectalleliccounts
+    //
+    def ch_gatk4_collectalleliccounts_input = GATK4_ADDORREPLACEREADGROUPS.out.bam
+        // add extract filtered gatk calls output bed
+        .combine(
+            channel.fromPath(tso500_panel_of_normals_bed)
+                // ensure it is a single item channel
+                .first()
+        )
+    def ch_reference = channel.fromPath(reference)
+        // ensure it is a single item channel
+        .first()
+        // add meta object with the reference file name
+        .map{ fasta ->
+            [ [ id: fasta.simpleName ], fasta ]
+        }
+    def ch_reference_dict = channel.fromPath(reference_dict)
+        // ensure it is a single item channel
+        .first()
+        // add meta object with the reference dict file name
+        .map{ dict ->
+            [ [ id: dict.simpleName ], dict ]
+        }
+    def ch_reference_fai = channel.fromPath(reference_fai)
+        // ensure it is a single item channel
+        .first()
+        // add meta object with the reference fai file name
+        .map{ fai ->
+            [ [ id: fai.simpleName ], fai ]
+        }
+    GATK4_COLLECTALLELICCOUNTS(ch_gatk4_collectalleliccounts_input, ch_reference, ch_reference_fai, ch_reference_dict)
 
     //
     // Collate and save software versions

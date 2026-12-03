@@ -54,6 +54,36 @@
                     "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
                     "fa_icon": "fas fa-file-csv"
                 },
+                "reference": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.f(a|asta|na)$",
+                    "description": "Path to .fa/.fasta/.fna file containing reference used in alignment.",
+                    "help_text": "Reference fasta file.",
+                    "fa_icon": "fas fa-file"
+                },
+                "reference_dict": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.dict$",
+                    "description": "Path to .dict file for reference used in alignment.",
+                    "help_text": "A sequence dictionary file can be created by running picard.jar CreateSequenceDictionary on a reference fasta file.",
+                    "fa_icon": "fas fa-file"
+                },
+                "reference_fai": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.fai$",
+                    "description": "Path to .fai file for reference used in alignment.",
+                    "help_text": "A fasta index file can be created by running samtools faidx on a reference fasta file.",
+                    "fa_icon": "fas fa-file"
+                },
                 "tso500_file_paths": {
                     "type": "string",
                     "format": "file-path",
@@ -74,7 +104,17 @@
                     "help_text": "You will need to create this file using <https://github.com/InPreD/tso500_v2_reference_preparation>",
                     "fa_icon": "fas fa-file-csv"
                 },
-                "tso500_panel_of_normals": {
+                "tso500_panel_of_normals_bed": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text",
+                    "pattern": "^\\S+\\.bed$",
+                    "description": "Path to BED file containing tso500 panel of normals.",
+                    "help_text": "You will need to create this file using <https://github.com/InPreD/tso500_v2_reference_preparation>",
+                    "fa_icon": "fas fa-file"
+                },
+                "tso500_panel_of_normals_hdf5": {
                     "type": "string",
                     "format": "file-path",
                     "exists": true,
