@@ -16,7 +16,6 @@
                     "type": "string",
                     "format": "directory-path",
                     "exists": true,
-                    "pattern": "^\\S+\\$",
                     "description": "The illumina output directory where the results from dragen/localapp can be found. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
                 },
