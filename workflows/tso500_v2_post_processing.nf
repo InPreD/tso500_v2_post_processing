@@ -5,7 +5,7 @@
 */
 include { FASTQC                 } from '../modules/nf-core/fastqc/main'
 include { ADD_VARIANT_SUMMARY    } from '../modules/local/tsoppy/add_variant_summary/main'
-include { METRIC_PLOTS           } from '../modules/local/tsoppy/metric_plots/main'
+include { TSOPPY_METRIC_PLOTS    } from '../modules/local/tsoppy/metric_plots/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'

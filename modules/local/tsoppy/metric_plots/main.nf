@@ -1,4 +1,4 @@
-process METRIC_PLOTS {
+process TSOPPY_METRIC_PLOTS {
     tag "${meta1.id}"
     label 'process_low'
 
@@ -13,7 +13,7 @@ process METRIC_PLOTS {
     tuple val(meta1), path("master_metrics_table.tsv")    , emit: master_metrics_table_tsv
     tuple val(meta1), path("joint_sequencing_QC_file.tsv"), emit: joint_sequencing_qc_file_tsv
     tuple val(meta1), path("*.pdf")                       , emit: metric_plots_pdf, optional: true
-    tuple val("${task.process}"), val('tsoppy'), eval("tsoppy version | awk '{print \$3;}'"), topic: versions, emit: versions_tsoppy
+        tuple val("${task.process}"), val('tsoppy'), eval("tsoppy version | sed 's/tsoppy version //'"), topic: versions, emit: versions_tsoppy
 
     when:
     task.ext.when == null || task.ext.when
@@ -24,7 +24,7 @@ process METRIC_PLOTS {
 
     """
     tsoppy metric-plots \\
-        --input-glob ${input_glob} \\
+        --input-glob '${input_glob}' \\
         --inpred-nomenclature ${nomenclature} \\
         --config-yaml ${tso500_file_paths} \\
         ${args}
