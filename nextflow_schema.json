@@ -12,6 +12,14 @@
             "description": "Define where the pipeline should find input data and save output data.",
             "required": ["illumina_output_glob_pattern", "illumina_output_root_dir", "inpred_nomenclature", "input", "tso500_file_paths", "outdir"],
             "properties": {
+                "illumina_output_dir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\$",
+                    "description": "The illumina output directory where the results from dragen/localapp can be found. You have to use absolute paths to storage on Cloud infrastructure.",
+                    "fa_icon": "fas fa-folder-open"
+                },
                 "illumina_output_glob_pattern": {
                     "type": "string",
                     "description": "Glob pattern for finding individual illumina run output directories.",
@@ -20,6 +28,7 @@
                 "illumina_output_root_dir": {
                     "type": "string",
                     "format": "directory-path",
+                    "exists": true,
                     "description": "The illumina output root directory where the results from dragen/localapp can be found. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
                 },
