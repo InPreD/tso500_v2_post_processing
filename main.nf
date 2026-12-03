@@ -37,6 +37,7 @@ workflow INPRED_TSO500_V2_POST_PROCESSING {
     //
     TSO500_V2_POST_PROCESSING (
         samplesheet,
+        params.illumina_output_dir,
         params.illumina_output_root_dir,
         params.inpred_nomenclature,
         params.tso500_file_paths
