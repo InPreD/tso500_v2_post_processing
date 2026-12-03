@@ -4,6 +4,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 include { FASTQC                 } from '../modules/nf-core/fastqc/main'
+include { TSOPPY_METRIC_PLOTS           } from '../modules/local/tsoppy/metric_plots/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -19,11 +20,26 @@ include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_tso5
 workflow TSO500_V2_POST_PROCESSING {
 
     take:
-    ch_samplesheet // channel: samplesheet read in from --input
+    ch_samplesheet           // channel: samplesheet read in from --input
+    illumina_output_root_dir // string: path to the root directory of the Illumina output
+    inpred_nomenclature      // string: path to the nomenclature.yaml file
+    tso500_file_paths        // string: path to the tso500_file_paths.yaml file
     main:
 
     ch_versions = Channel.empty()
     ch_multiqc_files = Channel.empty()
+    //
+    // MODULE: Run tsoppy/metric_plots
+    //
+    ch_illumina_output_root_dir = Channel.fromPath(illumina_output_root_dir).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_inpred_nomenclature = Channel.fromPath(inpred_nomenclature).map{ it -> [ [ id: it.simpleName ], it ] }
+    ch_tso500_file_paths = Channel.fromPath(tso500_file_paths).map{ it -> [ [ id: it.simpleName ], it ] }
+    METRIC_PLOTS (
+        ch_illumina_output_root_dir,
+        ch_inpred_nomenclature,
+        ch_tso500_file_paths
+    )
+
     //
     // MODULE: Run FastQC
     //

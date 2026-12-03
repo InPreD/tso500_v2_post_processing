@@ -10,8 +10,30 @@
             "type": "object",
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
-            "required": ["input", "outdir"],
+            "required": ["illumina_output_glob_pattern", "illumina_output_root_dir", "inpred_nomenclature", "input", "tso500_file_paths", "outdir"],
             "properties": {
+                "illumina_output_glob_pattern": {
+                    "type": "string",
+                    "description": "Glob pattern for finding individual illumina run output directories.",
+                    "fa_icon": "fas fa-file"
+                },
+                "illumina_output_root_dir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "The illumina output root directory where the results from dragen/localapp can be found. You have to use absolute paths to storage on Cloud infrastructure.",
+                    "fa_icon": "fas fa-folder-open"
+                },
+                "inpred_nomenclature": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/yaml",
+                    "pattern": "nomenclature.yaml$",
+                    "description": "Path to YAML file containing nomenclature information for inpred ids.",
+                    "help_text": "You will need to download the nomenclature file from <https://github.com/InPreD/reference/tree/main/InPreD/sample_id_nomenclature>.",
+                    "fa_icon": "fas fa-file"
+                },
                 "input": {
                     "type": "string",
                     "format": "file-path",
@@ -22,6 +44,31 @@
                     "description": "Path to comma-separated file containing information about the samples in the experiment.",
                     "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
                     "fa_icon": "fas fa-file-csv"
+                },
+                "tso500_file_paths": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/yaml",
+                    "pattern": "tso500_file_paths.yaml$",
+                    "description": "Path to YAML file containing tso500 file paths.",
+                    "help_text": "You will need to download the tso500 file paths file from <https://github.com/InPreD/reference/tree/main/illumina/tso500_file_paths>.",
+                    "fa_icon": "fas fa-file"
+                },
+                "tsoppy_metric_plots_last_runs": {
+                    "type": "integer",
+                    "default": 10,
+                    "minimum": 1,
+                    "description": "Number of last runs to include in metric plots.",
+                    "help_text": "Defines the number of last runs to include in the metric plots.",
+                    "fa_icon": "fas fa-input-numeric"
+                },
+                "tsoppy_metric_plots_workflow": {
+                    "type": "string",
+                    "default" : "dragen"
+                    "pattern": "^(dragen|localapp)$",
+                    "description": "Name of the workflow for which to generate metric plots.",
+                    "fa_icon": "fas fa-diagram-next"
                 },
                 "outdir": {
                     "type": "string",
