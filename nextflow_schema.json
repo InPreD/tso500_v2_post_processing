@@ -10,7 +10,7 @@
             "type": "object",
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
-            "required": ["illumina_output_glob_pattern", "illumina_output_root_dir", "inpred_nomenclature", "input", "tso500_file_paths", "illumina_output_dir", "outdir"],
+            "required": ["illumina_output_glob_pattern", "illumina_output_root_dir", "inpred_nomenclature", "input", "tso500_file_paths", "tso500_interval_list", "illumina_output_dir", "outdir"],
             "properties": {
                 "illumina_output_dir": {
                     "type": "string",
@@ -62,6 +62,16 @@
                     "description": "Path to YAML file containing tso500 file paths.",
                     "help_text": "You will need to download the tso500 file paths file from <https://github.com/InPreD/reference/tree/main/illumina/tso500_file_paths>.",
                     "fa_icon": "fas fa-file"
+                },
+                "tso500_interval_list": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.bed$",
+                    "description": "Path to BED file containing expanded tso500 intervals.",
+                    "help_text": "You will need to create this file using <https://github.com/InPreD/tso500_v2_reference_preparation>",
+                    "fa_icon": "fas fa-file-csv"
                 },
                 "tsoppy_metric_plots_last_runs": {
                     "type": "integer",

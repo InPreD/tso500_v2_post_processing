@@ -5,6 +5,7 @@
 */
 
 include { GATK4_ADDORREPLACEREADGROUPS } from '../modules/nf-core/gatk4/addorreplacereadgroups'
+include { GATK4_COLLECTREADCOUNTS      } from '../modules/nf-core/gatk4/collectreadcounts'
 include { TSOPPY_ADDVARIANTSUMMARY     } from '../modules/local/tsoppy/add_variant_summary/main'
 include { TSOPPY_METRICPLOTS           } from '../modules/local/tsoppy/metric_plots/main'
 include { paramsSummaryMap             } from 'plugin/nf-schema'
@@ -24,6 +25,7 @@ workflow TSO500_V2_POST_PROCESSING {
     illumina_output_root_dir // string: path to the root directory of the Illumina output
     inpred_nomenclature      // string: path to the nomenclature.yaml file
     tso500_file_paths        // string: path to the tso500_file_paths.yaml file
+    tso500_interval_list     // string: path to the tso500 interval list bed file
     outdir                   // string: path to output directory
     main:
 
@@ -55,6 +57,21 @@ workflow TSO500_V2_POST_PROCESSING {
     // MODULE: Run gatk4/addorreplacereadgroups
     //
     GATK4_ADDORREPLACEREADGROUPS(ch_samplesheet, channel.value([ [], [] ]), channel.value([ [], [] ]))
+
+    //
+    // MODULE: Run gatk4/collectreadcounts
+    //
+    def ch_gatk4_collectreadcounts_input = GATK4_ADDORREPLACEREADGROUPS.out.bam
+        // join gatk4 addorreplacereadgroups output bam and bai according to meta object
+        .join(GATK4_ADDORREPLACEREADGROUPS.out.bai)
+        // add gatk4 preprocessintervals output interval list
+        .combine(
+            // create channel from tso500 interval list bed file
+            Channel.fromPath(tso500_interval_list)
+                // ensure it is a single item channel
+                .first()
+        )
+    GATK4_COLLECTREADCOUNTS(ch_gatk4_collectreadcounts_input, channel.value([ [], [] ]), channel.value([ [], [] ]), channel.value([ [], [] ]))
 
     //
     // Collate and save software versions
