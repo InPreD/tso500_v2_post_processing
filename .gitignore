@@ -5,6 +5,7 @@ data/
 nohup.out
 null/
 results/
+test_stub_outdir/
 testing*
 testing/
 work/
