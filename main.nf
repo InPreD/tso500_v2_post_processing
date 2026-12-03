@@ -40,7 +40,13 @@ workflow INPRED_TSO500_V2_POST_PROCESSING {
         params.illumina_output_dir,
         params.illumina_output_root_dir,
         params.inpred_nomenclature,
+        params.reference,
+        params.reference_dict,
+        params.reference_fai,
         params.tso500_file_paths,
+        params.tso500_interval_list,
+        params.tso500_panel_of_normals_bed,
+        params.tso500_panel_of_normals_hdf5,
         params.outdir
     )
 }
