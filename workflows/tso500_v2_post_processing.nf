@@ -6,6 +6,7 @@
 
 include { GATK4_ADDORREPLACEREADGROUPS } from '../modules/nf-core/gatk4/addorreplacereadgroups'
 include { GATK4_COLLECTREADCOUNTS      } from '../modules/nf-core/gatk4/collectreadcounts'
+include { GATK4_DENOISEREADCOUNTS      } from '../modules/nf-core/gatk4/denoisereadcounts'
 include { TSOPPY_ADDVARIANTSUMMARY     } from '../modules/local/tsoppy/add_variant_summary/main'
 include { TSOPPY_METRICPLOTS           } from '../modules/local/tsoppy/metric_plots/main'
 include { paramsSummaryMap             } from 'plugin/nf-schema'
@@ -26,6 +27,7 @@ workflow TSO500_V2_POST_PROCESSING {
     inpred_nomenclature      // string: path to the nomenclature.yaml file
     tso500_file_paths        // string: path to the tso500_file_paths.yaml file
     tso500_interval_list     // string: path to the tso500 interval list bed file
+    tso500_panel_of_normals  // string: path to the tso500 panel of normals hdf5 file
     outdir                   // string: path to output directory
     main:
 
@@ -72,6 +74,12 @@ workflow TSO500_V2_POST_PROCESSING {
                 .first()
         )
     GATK4_COLLECTREADCOUNTS(ch_gatk4_collectreadcounts_input, channel.value([ [], [] ]), channel.value([ [], [] ]), channel.value([ [], [] ]))
+
+    //
+    // MODULE: Run gatk4/denoisereadcounts
+    //
+    ch_tso500_panel_of_normals = channel.fromPath(tso500_panel_of_normals).map{ it -> [ [ id: it.simpleName ], it ] }
+    GATK4_DENOISEREADCOUNTS(GATK4_COLLECTREADCOUNTS.out.hdf5, ch_tso500_panel_of_normals)
 
     //
     // Collate and save software versions

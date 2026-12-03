@@ -74,6 +74,16 @@
                     "help_text": "You will need to create this file using <https://github.com/InPreD/tso500_v2_reference_preparation>",
                     "fa_icon": "fas fa-file-csv"
                 },
+                "tso500_panel_of_normals": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text",
+                    "pattern": "^\\S+\\.hdf5$",
+                    "description": "Path to hdf5 file containing tso500 panel of normals.",
+                    "help_text": "You will need to create this file using <https://github.com/InPreD/tso500_v2_reference_preparation>",
+                    "fa_icon": "fas fa-file"
+                },
                 "tsoppy_metric_plots_last_runs": {
                     "type": "integer",
                     "default": 10,

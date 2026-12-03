@@ -42,6 +42,7 @@ workflow INPRED_TSO500_V2_POST_PROCESSING {
         params.inpred_nomenclature,
         params.tso500_file_paths,
         params.tso500_interval_list,
+        params.tso500_panel_of_normals,
         params.outdir
     )
 }
