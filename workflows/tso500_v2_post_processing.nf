@@ -22,6 +22,7 @@ workflow TSO500_V2_POST_PROCESSING {
     illumina_output_root_dir // string: path to the root directory of the Illumina output
     inpred_nomenclature      // string: path to the nomenclature.yaml file
     tso500_file_paths        // string: path to the tso500_file_paths.yaml file
+    outdir                   // string: path to output directory
     main:
 
     ch_versions = Channel.empty()
@@ -51,13 +52,38 @@ workflow TSO500_V2_POST_PROCESSING {
     //
     // Collate and save software versions
     //
-    softwareVersionsToYAML(ch_versions)
+    def topic_versions = channel.topic("versions")
+        // remove consecutively repeated items
+        .distinct()
+        // divide items into two channels whether they are a Path or not
+        .branch { entry ->
+            versions_file: entry instanceof Path
+            versions_tuple: true
+        }
+
+    def topic_versions_string = topic_versions.versions_tuple
+        // map process to tool and version
+        .map { process, tool, version ->
+            [ process[process.lastIndexOf(':')+1..-1], "  ${tool}: ${version}" ]
+        }
+        // combine tool and version string according to process
+        .groupTuple(by:0)
+        // remove duplicates and sort tool and version strings, then format process: tool: version as YAML
+        .map { process, tool_versions ->
+            tool_versions.unique().sort()
+            "${process}:\n${tool_versions.join('\n')}"
+        }
+
+    def ch_collated_versions = softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
+        // concatenate topic version strings
+        .mix(topic_versions_string)
+        // write versions to a single file
         .collectFile(
-            storeDir: "${params.outdir}/pipeline_info",
-            name:  'tso500_v2_post_processing_software_'  + 'mqc_'  + 'versions.yml',
+            storeDir: "${outdir}/pipeline_info",
+            name:  'tso500_v2_reference_preparation_software_'  + 'versions.yml',
             sort: true,
             newLine: true
-        ).set { ch_collated_versions }
+        )
 
     emit:
     versions       = ch_versions                 // channel: [ path(versions.yml) ]
