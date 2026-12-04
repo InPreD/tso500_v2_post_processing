@@ -8,32 +8,24 @@
                     "gatk4/addorreplacereadgroups": {
                         "branch": "master",
                         "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",
-                        "installed_by": [
-                            "modules"
-                        ]
+                        "installed_by": ["modules"],
                     },
                     "gatk4/collectreadcounts": {
                         "branch": "master",
                         "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",
-                        "installed_by": [
-                            "modules"
-                        ]
+                        "installed_by": ["modules"],
                     },
                     "gatk4/denoisereadcounts": {
                         "branch": "master",
                         "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",
-                        "installed_by": [
-                            "modules"
-                        ]
+                        "installed_by": ["modules"],
                     },
                     "gatk4/modelsegments": {
                         "branch": "master",
                         "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",
-                        "installed_by": [
-                            "modules"
-                        ],
-                        "patch": "modules/nf-core/gatk4/modelsegments/gatk4-modelsegments.diff"
-                    }
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/gatk4/modelsegments/gatk4-modelsegments.diff",
+                    },
                 }
             },
             "subworkflows": {
@@ -41,26 +33,20 @@
                     "utils_nextflow_pipeline": {
                         "branch": "master",
                         "git_sha": "c2b22d85f30a706a3073387f30380704fcae013b",
-                        "installed_by": [
-                            "subworkflows"
-                        ]
+                        "installed_by": ["subworkflows"],
                     },
                     "utils_nfcore_pipeline": {
                         "branch": "master",
                         "git_sha": "51ae5406a030d4da1e49e4dab49756844fdd6c7a",
-                        "installed_by": [
-                            "subworkflows"
-                        ]
+                        "installed_by": ["subworkflows"],
                     },
                     "utils_nfschema_plugin": {
                         "branch": "master",
                         "git_sha": "2fd2cd6d0e7b273747f32e465fdc6bcc3ae0814e",
-                        "installed_by": [
-                            "subworkflows"
-                        ]
-                    }
+                        "installed_by": ["subworkflows"],
+                    },
                 }
-            }
+            },
         }
-    }
+    },
 }
