@@ -15,4 +15,4 @@ jobs:
       - name: Linting
         run: |
           git config --global --add safe.directory /__w/tso500_v2_post_processing/tso500_v2_post_processing;
-          nf-core pipelines lint;
+          nf-core pipeline lint;

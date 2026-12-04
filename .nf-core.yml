@@ -1,6 +1,6 @@
 repository_type: pipeline
 
-nf_core_version: 3.3.2
+nf_core_version: 4.1.0
 
 lint:
   modules_config: false
@@ -19,6 +19,7 @@ lint:
     - .github/workflows/linting.yml
     - .github/workflows/linting_comment.yml
     - .github/workflows/nf-test.yml
+    - .github/workflows/pr-comment.yml
     - CITATIONS.md
     - CODE_OF_CONDUCT.md
     - LICENSE
@@ -31,6 +32,7 @@ lint:
     - assets/sendmail_template.txt
     - conf/igenomes.config
     - conf/igenomes_ignored.config
+    - docs/CONTRIBUTING.md
     - docs/images/nf-core-tso500_v2_post_processing_logo_dark.png
     - docs/images/nf-core-tso500_v2_post_processing_logo_light.png
   files_unchanged:
