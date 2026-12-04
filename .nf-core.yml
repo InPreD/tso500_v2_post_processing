@@ -52,7 +52,6 @@ lint:
     - docs/images/nf-core-tso500_v2_post_processing_logo_dark.png
     - docs/images/nf-core-tso500_v2_post_processing_logo_light.png
   multiqc_config: false
-    # - report_comment
   nextflow_config:
     - manifest.homePage
     - manifest.name
