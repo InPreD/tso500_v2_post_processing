@@ -4,6 +4,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
+include { FILTER_HETS_TSV              } from '../modules/local/filter_het_tsv/main'
 include { GATK4_ADDORREPLACEREADGROUPS } from '../modules/nf-core/gatk4/addorreplacereadgroups'
 include { GATK4_COLLECTALLELICCOUNTS   } from '../modules/local/gatk4/collectalleliccounts/main'
 include { GATK4_COLLECTREADCOUNTS      } from '../modules/nf-core/gatk4/collectreadcounts'
@@ -147,6 +148,11 @@ workflow TSO500_V2_POST_PROCESSING {
         // join gatk4 collectalleliccounts output tsv according to meta object
         .join(GATK4_COLLECTALLELICCOUNTS.out.tsv)
     GATK4_MODELSEGMENTS(ch_gatk4_modelsegments_input)
+
+    //
+    // MODULE: Run filter_hets_tsv
+    //
+    FILTER_HETS_TSV(GATK4_MODELSEGMENTS.out.tsv)
 
     //
     // Collate and save software versions
