@@ -7,3 +7,5 @@ results/
 testing*
 testing/
 work/
+/assets/adaptivecard.json
+/assets/slackreport.json
