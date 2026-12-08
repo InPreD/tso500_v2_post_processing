@@ -1,7 +1,7 @@
 # Make hadolint available
 FROM hadolint/hadolint:latest-debian AS hadolint
 # Build on top of nf-core gitpod
-# FROM nfcore/gitpod:3.3.2
+
 FROM nfcore/devcontainer:4.1.0
 # Copy the latest hadolint
 COPY --from=hadolint /bin/hadolint /bin/hadolint

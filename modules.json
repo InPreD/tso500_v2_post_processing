@@ -23,7 +23,8 @@
                     "gatk4/modelsegments": {
                         "branch": "master",
                         "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",
-                        "installed_by": ["modules"]
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/gatk4/modelsegments/gatk4-modelsegments.diff"
                     }
                 }
             },
