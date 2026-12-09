@@ -2,6 +2,7 @@
     "name": "nfcore",
     "build": {
         "dockerfile": "Dockerfile",
+        "options": ["--platform=linux/amd64"],
         "args": {
             "FULLNAME": "${localEnv:FULLNAME}",
             "MAIL": "${localEnv:MAIL}",

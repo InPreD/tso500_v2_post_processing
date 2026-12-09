@@ -1,7 +1,6 @@
 # Make hadolint available
 FROM hadolint/hadolint:latest-debian AS hadolint
-# Build on top of nf-core gitpod
-
+# Build on top of nf-core devcontainer image
 FROM nfcore/devcontainer:4.1.0
 # Copy the latest hadolint
 COPY --from=hadolint /bin/hadolint /bin/hadolint
@@ -19,7 +18,7 @@ RUN apt-get update \
         fish=3.6.0-3.1+deb12u1 \
         fuse-overlayfs=1.10-1 \
         openssh-server=1:9.2p1-2+deb12u10 \
-        silversearcher-ag=2.2.0+git20200805-1 \
+        silversearcher-ag=2.2.0+git20200805-1+b1 \
     && echo "LC_ALL=en_US.UTF-8" > /etc/default/locale \
     && locale-gen en_US.UTF-8 \
     && apt-get clean \
