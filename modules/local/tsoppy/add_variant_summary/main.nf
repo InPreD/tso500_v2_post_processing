@@ -1,4 +1,4 @@
-process TSOPPY_ADD_VARIANT_SUMMARY {
+process TSOPPY_ADDVARIANTSUMMARY {
     tag "${meta1.id}"
     label 'process_low'
 

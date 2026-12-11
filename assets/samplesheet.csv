@@ -1,2 +1,2 @@
-sample,fastq_1,fastq_2
-sample_1,assets/test_stub/sample_1_R1.fq.gz,
+sample,bam
+sample_1,assets/test_stub/illumina_output_root_dir/200101_A00123_0001_AB0123ABC1/sample_1.bam
