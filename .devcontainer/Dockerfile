@@ -10,15 +10,21 @@ ARG MAIL="some@mail.address"
 ARG USERNAME=something
 ARG USER_UID=1000
 ARG USER_GID=${USER_UID}
+ARG TARGETARCH
 # Install dependencies
 USER root
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update \
+RUN case "${TARGETARCH}" in \
+        amd64) AG_VERSION="2.2.0+git20200805-1+b1" ;; \
+        arm64) AG_VERSION="2.2.0+git20200805-1" ;; \
+        *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
+    esac \
+    && apt-get update \
     && apt-get install -y --no-install-recommends \
         fish=3.6.0-3.1+deb12u1 \
         fuse-overlayfs=1.10-1 \
         openssh-server=1:9.2p1-2+deb12u10 \
-        silversearcher-ag=2.2.0+git20200805-1+b1 \
+        silversearcher-ag="${AG_VERSION}" \
     && echo "LC_ALL=en_US.UTF-8" > /etc/default/locale \
     && locale-gen en_US.UTF-8 \
     && apt-get clean \
