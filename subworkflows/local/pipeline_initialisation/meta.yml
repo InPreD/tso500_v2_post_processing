@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "PIPELINE_INITIALISATION"
+description: Subworkflow with functionality to initialise the tso500_v2_post_processing pipeline (copied from tso500_v2_reference_preparation pipeline)
+keywords:
+  - utility
+  - pipeline
+  - initialise
+  - version
+components:
+  - utils_nextflow_pipeline
+  - utils_nfcore_pipeline
+  - utils_nfschema_plugin
+input:
+  - version:
+      type: boolean
+      description: |
+        Print the version of the pipeline and exit.
+  - validate_params:
+      type: boolean
+      description: |
+        Validate parameters against the schema at runtime.
+  - monochrome_logs:
+      type: boolean
+      description: |
+        Do not use coloured log outputs.
+  - nextflow_cli_args:
+      type: array
+      description: |
+        List of positional nextflow CLI args.
+  - outdir:
+      type: directory
+      description: |
+        The output directory where the results will be saved.
+  - input:
+      type: string
+      description: |
+        Path to input samplesheet.
+output:
+  - samplesheet:
+      type: channel
+      description: |
+        Containing sample sheet information.
+  - versions:
+      type: channel
+      description: |
+        Containing version information.
+authors:
+  - "@marrip"
+  - "@molversmyr"
+maintainers:
+  - "@marrip"
+  - "@molversmyr"

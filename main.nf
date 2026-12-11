@@ -14,8 +14,8 @@
 */
 
 include { TSO500_V2_POST_PROCESSING  } from './workflows/tso500_v2_post_processing'
-include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_tso500_v2_post_processing_pipeline'
-include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_tso500_v2_post_processing_pipeline'
+include { PIPELINE_INITIALISATION } from './subworkflows/local/pipeline_initialisation'
+include { PIPELINE_COMPLETION     } from './subworkflows/local/pipeline_completion'
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     NAMED WORKFLOWS FOR PIPELINE
