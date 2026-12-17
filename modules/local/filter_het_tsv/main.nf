@@ -2,7 +2,7 @@ process FILTER_HETS_TSV {
     tag "${meta.id}"
     label 'process_single'
 
-    container "ubuntu:24.04"
+    container "registry.hub.docker.com/library/ubuntu:24.04"
 
     input:
     tuple val(meta), path(tsv)
