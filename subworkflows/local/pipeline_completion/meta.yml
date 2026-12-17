@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "PIPELINE_COMPLETION"
+description: Print the pipeline completion summary and report errors.
+keywords:
+  - utility
+  - pipeline
+  - completion
+components:
+  - completionsummary
+  - utils_nfcore_pipeline
+input:
+  - outdir:
+      type: directory
+      description: Output directory for pipeline results.
+  - monochrome_logs:
+      type: boolean
+      description: Disable coloured log output.
+output:
+  - versions:
+      type: channel
+      description: Empty software-version channel; this subworkflow runs no software.
+authors:
+  - "@molversmyr"
+maintainers:
+  - "@molversmyr"
