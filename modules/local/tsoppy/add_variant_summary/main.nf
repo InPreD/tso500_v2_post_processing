@@ -2,7 +2,7 @@ process TSOPPY_ADDVARIANTSUMMARY {
     tag "${meta1.id}"
     label 'process_low'
 
-    container "inpred/tsoppy:1.0.0"
+    container "registry.hub.docker.com/inpred/tsoppy:1.0.0"
 
     input:
     tuple val(meta1), path(output_dir)
