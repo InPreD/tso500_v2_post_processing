@@ -4,7 +4,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { FILTER_HETS_TSV              } from '../modules/local/filter_het_tsv/main'
+include { FILTER_HETS_TSV              } from '../modules/local/filter_hets_tsv/main'
 include { GATK4_ADDORREPLACEREADGROUPS } from '../modules/nf-core/gatk4/addorreplacereadgroups'
 include { GATK4_COLLECTALLELICCOUNTS   } from '../modules/local/gatk4/collectalleliccounts/main'
 include { GATK4_COLLECTREADCOUNTS      } from '../modules/nf-core/gatk4/collectreadcounts'
